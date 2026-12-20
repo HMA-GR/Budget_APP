@@ -1,0 +1,13 @@
+/build/
+/.tool-cache/
+/dist/
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.password
+*.apk
+!baseline/Butcem-0.5.2.apk
+*butcem-yedek*.json
+*butcem-backup*.json
