@@ -1,0 +1,32 @@
+name: Sign Android APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sign:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: scripts/build.sh
+      - name: Sign, verify and encrypt the APK
+        env:
+          BUTCEM_KEYSTORE_B64: ${{ secrets.BUTCEM_KEYSTORE_B64 }}
+          BUTCEM_KEYSTORE_PASSWORD: ${{ secrets.BUTCEM_KEYSTORE_PASSWORD }}
+        run: scripts/sign-release.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Butcem-signed-encrypted
+          path: build/private-release/
+          if-no-files-found: error
+          retention-days: 30
