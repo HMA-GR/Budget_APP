@@ -54,3 +54,27 @@ sha256sum -c Butcem-0.5.3.apk.sha256
 ```
 
 Bu işlemden sonra APK’yı açıp Android’in mevcut Bütçem kurulumunu güncellemesini sağlayabilirsin. Gelecek sürümlerde uygulama kimliği ve imzalama sertifikası aynı kalır ve sürüm kodu artırılır.
+
+## Kaynakları kurtarma
+
+Güncel derlenebilir proje `main` dalında. `v0.5.3` etiketi bu sürümün kaynak durumunu işaretler. Yeni özellikleri ayrı bir dalda geliştir, GitHub’a gönder ve derleme kontrolü geçtikten sonra PR ile `main` dalına al. Cloud’daki yerel dosyalar tek kopya olarak kalmasın. Sonraki güncellemede APK sürüm kodunu artır ve aynı uygulama kimliğiyle imzalama sertifikasını kullan.
+
+Cloud çalışma alanı kaybolursa GitHub’dan temiz bir kopya al:
+
+```sh
+git clone https://github.com/HMA-GR/Budget_APP.git
+cd Budget_APP
+scripts/build.sh
+```
+
+Her `main` güncellemesinde GitHub Actions, **Budget_APP-source-backup** adlı bir Git yedeğini 30 gün saklar. Yedek, `main` geçmişini, sürüm etiketlerini ve derleme tabanını içerir. İş akışı yedekten temiz bir kopya oluşturup derleme tabanının SHA-256 özetini karşılaştırır. Yedeği indirip GitHub dışında da saklayabilirsin.
+
+GitHub erişilemiyorsa **Budget_APP.bundle** dosyasını indirdiğin klasörden geri yükle:
+
+```sh
+git clone --branch main ./Budget_APP.bundle Budget_APP
+cd Budget_APP
+scripts/build.sh
+```
+
+İmzalama anahtarı ve kişisel JSON yedekleri Git yedeğinden ayrı tutulur. Derleme ve test için imzalama anahtarı gerekmez. Geçerli kurulumun üzerine yüklenebilen APK için mevcut imzalama anahtarı gerekir.
