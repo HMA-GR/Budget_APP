@@ -31,3 +31,26 @@ java -cp .tool-cache/apksig.jar scripts/SignApk.java \
 ```
 
 Yeni paket kimliği `tr.hmagr.butcem`. Önceki `tr.hmagr.butcem.demo` kurulumu telefonda kalabilir. Yeni uygulamada **Ayarlar → Yedekten geri yükle** ile önceden aldığın JSON dosyasını seç. Kayıtları ve aylık ödeme listesini kontrol ettikten sonra hangi kurulumu saklayacağına karar ver. Yeni sürümün bildirim izni kendine aittir.
+
+## GitHub Actions ile imzalı APK
+
+`Sign Android APK` iş akışı elle ve yalnızca `main` dalında çalıştırılır. Uygulamayı derler, mevcut sürümle aynı sertifikayı kullandığını kontrol eder ve şifreli APK’yı bir Actions çıktısı olarak sunar. Çekme isteği kontrolleri imzalama sırlarına erişmez. GitHub deposu herkese açık olduğu için düz APK, anahtar ve parola bu akıştan yayımlanmaz.
+
+Depoda Secrets yazma yetkisi olan bir GitHub CLI oturumundan bir kez çalıştır:
+
+```sh
+scripts/register-signing-secrets.sh /private/Butcem-imzalama.p12 /private/Butcem-imzalama-parolasi.txt
+```
+
+Betik sertifikayı karşılaştırır ve `BUTCEM_KEYSTORE_B64` ile `BUTCEM_KEYSTORE_PASSWORD` adlı depo sırlarını kaydeder. GitHub bunların değerlerini daha sonra API veya arayüzden geri vermez. Yetkili çalışma, sırları GitHub Actions içinde kullanır. Depo dışında güvenli bir anahtar ve parola yedeği de gerekir.
+
+Actions çıktısından gelen `.apk.gpg` ve `.apk.sha256` dosyalarını aynı klasöre çıkar. Örneğin 0.5.3 için, GnuPG kurulu bir terminalde:
+
+```sh
+{ printf 'Butcem APK v1:'; cat /private/Butcem-imzalama-parolasi.txt; } |
+  gpg --batch --pinentry-mode loopback --passphrase-fd 0 \
+    --output Butcem-0.5.3.apk --decrypt Butcem-0.5.3.apk.gpg
+sha256sum -c Butcem-0.5.3.apk.sha256
+```
+
+Bu işlemden sonra APK’yı açıp Android’in mevcut Bütçem kurulumunu güncellemesini sağlayabilirsin. Gelecek sürümlerde uygulama kimliği ve imzalama sertifikası aynı kalır ve sürüm kodu artırılır.
