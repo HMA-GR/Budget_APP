@@ -34,7 +34,7 @@ Yeni paket kimliği `tr.hmagr.butcem`. Önceki `tr.hmagr.butcem.demo` kurulumu t
 
 ## GitHub Actions ile imzalı APK
 
-`Sign Android APK` iş akışı elle ve yalnızca `main` dalında çalıştırılır. Uygulamayı derler, mevcut sürümle aynı sertifikayı kullandığını kontrol eder ve şifreli APK’yı bir Actions çıktısı olarak sunar. Çekme isteği kontrolleri imzalama sırlarına erişmez. GitHub deposu herkese açık olduğu için düz APK, anahtar ve parola bu akıştan yayımlanmaz.
+`Sign Android APK` iş akışı elle ve yalnızca `main` dalında çalıştırılır. Uygulamayı derler, imzalama sertifikasını `scripts/android-signer.txt` dosyasındaki SHA-256 parmak iziyle karşılaştırır ve şifreli APK’yı bir Actions çıktısı olarak sunar. Çekme isteği kontrolleri imzalama sırlarına erişmez. GitHub deposu herkese açık olduğu için düz APK, anahtar ve parola bu akıştan yayımlanmaz.
 
 Depoda Secrets yazma yetkisi olan bir GitHub CLI oturumundan bir kez çalıştır:
 
@@ -53,7 +53,7 @@ Actions çıktısından gelen `.apk.gpg` ve `.apk.sha256` dosyalarını aynı kl
 sha256sum -c Butcem-0.5.3.apk.sha256
 ```
 
-Bu işlemden sonra APK’yı açıp Android’in mevcut Bütçem kurulumunu güncellemesini sağlayabilirsin. Gelecek sürümlerde uygulama kimliği ve imzalama sertifikası aynı kalır ve sürüm kodu artırılır.
+Android, mevcut Bütçem kurulumunun üzerine yükleme için aynı uygulama kimliğini ve uyumlu imzalama sertifikasını gerektirir. Yeni sertifikaya geçerken önce eski kurulumdaki JSON yedeğini dışa aktar. Aynı uygulama kimliğine sahip eski kurulumu kaldırman gerekiyorsa yeni kuruluma geçtikten sonra **Ayarlar → Yedekten geri yükle** ile kayıtlarını geri al. Yeni anahtarla yayımlanan sürümleri güncellemek için bu anahtarı kullanmaya devam et ve sürüm kodunu artır.
 
 ## Kaynakları kurtarma
 
