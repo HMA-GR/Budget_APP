@@ -1,6 +1,7 @@
 """Apply checked integration hooks to the pinned Bütçem 0.5.2 APK."""
 from pathlib import Path
 import re
+import shutil
 import sys
 
 apk = Path(sys.argv[1])
@@ -99,4 +100,7 @@ edit(app / 'PaymentScreensKt$RoutineEditor$1.smali', lambda text: replace_once(
 edit(apk / 'AndroidManifest.xml', lambda text:
     text.replace('tr.hmagr.butcem.demo', 'tr.hmagr.butcem').replace(' android:debuggable="true"', ''))
 edit(apk / 'apktool.yml', lambda text: replace_once(replace_once(
-    text, '  versionCode: 9', '  versionCode: 10'), '  versionName: 0.5.2-demo', '  versionName: 0.5.3'))
+    text, '  versionCode: 9', '  versionCode: 11'), '  versionName: 0.5.2-demo', '  versionName: 0.5.4'))
+
+logo = Path(__file__).resolve().parent.parent / 'assets' / 'butcem-logo.png'
+shutil.copyfile(logo, apk / 'res' / 'drawable-nodpi' / 'ic_launcher.png')

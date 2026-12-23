@@ -24,8 +24,8 @@ jobs:
       - run: scripts/build.sh
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: Butcem-0.5.3-unsigned
-          path: build/Butcem-0.5.3-unsigned.apk
+          name: Butcem-0.5.4-unsigned
+          path: build/Butcem-0.5.4-unsigned.apk
           if-no-files-found: error
           retention-days: 30
       - name: Verify a full source backup

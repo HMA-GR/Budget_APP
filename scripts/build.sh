@@ -36,4 +36,4 @@ python3 scripts/check_package.py "$apk" "$work/unsigned.apk"
 java -jar "$tools/ecj.jar" -nowarn -source 11 -target 11 -proc:none -d "$work/tests" \
     src/main/java/tr/hmagr/butcem/RepeatRules.java src/test/java/tr/hmagr/butcem/RepeatRulesTest.java
 java -cp "$work/tests" tr.hmagr.butcem.RepeatRulesTest
-mv "$work/unsigned.apk" "$repo/build/Butcem-0.5.3-unsigned.apk"
+mv "$work/unsigned.apk" "$repo/build/Butcem-0.5.4-unsigned.apk"

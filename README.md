@@ -2,6 +2,10 @@
 
 Kişisel Android bütçe uygulaması. Bu depo, yedeği alınmış Bütçem 0.5.2 APK’sından başlayarak uygulamanın kurtarılabilir bir sürümünü muhafaza eder. `baseline/` içinde doğrulanabilir orijinal paket bulunur. Kişisel bütçe yedekleri ve imzalama anahtarları depoya eklenmez.
 
+## Sürüm 0.5.4
+
+- Uygulamanın başlatıcı simgesi cüzdan görseliyle güncellendi.
+
 ## Sürüm 0.5.3
 
 - Tekrarlanan gelir ve gider planları için süre seçilebilir. İlk ay bu süreye dahildir. Eski süresiz planlar aynı biçimde devam eder. Planı düzenlerken kaydedilen süre tekrar gösterilir.
@@ -22,11 +26,11 @@ Linux üzerinde Java 21, Python 3, curl ve unzip ile çalıştır:
 scripts/build.sh
 ```
 
-GitHub Actions temiz bir ortamda aynı komutu çalıştırır ve imzasız APK üretir. Yerel çıktı `build/Butcem-0.5.3-unsigned.apk` yolundadır. İmzalı dağıtım için kullanıcıya teslim edilmiş PKCS#12 anahtarı ve parola dosyasını özel bir yerde tut. Bunları, bütçe yedeğini veya kişisel ekran görüntülerini GitHub’a ekleme. Anahtar dosyasını ve parolasını şifreli bir parola yöneticisi veya özel bir kasada yedekle. Her sürümde aynı anahtarı ve artan sürüm kodunu kullan.
+GitHub Actions temiz bir ortamda aynı komutu çalıştırır ve imzasız APK üretir. Yerel çıktı `build/Butcem-0.5.4-unsigned.apk` yolundadır. İmzalı dağıtım için kullanıcıya teslim edilmiş PKCS#12 anahtarı ve parola dosyasını özel bir yerde tut. Bunları, bütçe yedeğini veya kişisel ekran görüntülerini GitHub’a ekleme. Anahtar dosyasını ve parolasını şifreli bir parola yöneticisi veya özel bir kasada yedekle. Her sürümde aynı anahtarı ve artan sürüm kodunu kullan.
 
 ```sh
 java -cp .tool-cache/apksig.jar scripts/SignApk.java \
-  build/Butcem-0.5.3-unsigned.apk build/Butcem-0.5.3.apk \
+  build/Butcem-0.5.4-unsigned.apk build/Butcem-0.5.4.apk \
   /private/Butcem-imzalama.p12 /private/Butcem-imzalama-parolasi.txt
 ```
 
@@ -44,13 +48,13 @@ scripts/register-signing-secrets.sh /private/Butcem-imzalama.p12 /private/Butcem
 
 Betik sertifikayı karşılaştırır ve `BUTCEM_KEYSTORE_B64` ile `BUTCEM_KEYSTORE_PASSWORD` adlı depo sırlarını kaydeder. GitHub bunların değerlerini daha sonra API veya arayüzden geri vermez. Yetkili çalışma, sırları GitHub Actions içinde kullanır. Depo dışında güvenli bir anahtar ve parola yedeği de gerekir.
 
-Actions çıktısından gelen `.apk.gpg` ve `.apk.sha256` dosyalarını aynı klasöre çıkar. Örneğin 0.5.3 için, GnuPG kurulu bir terminalde:
+Actions çıktısından gelen `.apk.gpg` ve `.apk.sha256` dosyalarını aynı klasöre çıkar. Örneğin 0.5.4 için, GnuPG kurulu bir terminalde:
 
 ```sh
 { printf 'Butcem APK v1:'; cat /private/Butcem-imzalama-parolasi.txt; } |
   gpg --batch --pinentry-mode loopback --passphrase-fd 0 \
-    --output Butcem-0.5.3.apk --decrypt Butcem-0.5.3.apk.gpg
-sha256sum -c Butcem-0.5.3.apk.sha256
+    --output Butcem-0.5.4.apk --decrypt Butcem-0.5.4.apk.gpg
+sha256sum -c Butcem-0.5.4.apk.sha256
 ```
 
 Android, mevcut Bütçem kurulumunun üzerine yükleme için aynı uygulama kimliğini ve uyumlu imzalama sertifikasını gerektirir. Yeni sertifikaya geçerken önce eski kurulumdaki JSON yedeğini dışa aktar. Aynı uygulama kimliğine sahip eski kurulumu kaldırman gerekiyorsa yeni kuruluma geçtikten sonra **Ayarlar → Yedekten geri yükle** ile kayıtlarını geri al. Yeni anahtarla yayımlanan sürümleri güncellemek için bu anahtarı kullanmaya devam et ve sürüm kodunu artır.
