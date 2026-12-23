@@ -2,6 +2,14 @@
 
 Kişisel Android bütçe uygulaması. Bu depo, yedeği alınmış Bütçem 0.5.2 APK’sından başlayarak uygulamanın kurtarılabilir bir sürümünü muhafaza eder. `baseline/` içinde doğrulanabilir orijinal paket bulunur. Kişisel bütçe yedekleri ve imzalama anahtarları depoya eklenmez.
 
+## İndir
+
+**[Bütçem 0.5.4 · İmzalı APK’yı indir](https://github.com/HMA-GR/Budget_APP/actions/runs/51389109844/artifacts/17684784824)**
+
+İndirmek için GitHub’a giriş yap. ZIP arşivinde şifreli `.apk.gpg` dosyası ve doğrulama için `.apk.sha256` dosyası bulunur. [APK’yı açma ve doğrulama adımları](#github-actions-ile-imzalı-apk)
+
+GitHub Actions çıktıları 30 gün saklanır. Bağlantının süresi dolduysa veya daha yeni bir sürüm imzalandıysa, `main` dalındaki en son başarılı çalıştırmadan **Artifacts → Butcem-signed-encrypted** çıktısını indir. [İmzalama geçmişi](https://github.com/HMA-GR/Budget_APP/actions/workflows/sign-android.yml?query=branch%3Amain)
+
 ## Sürüm 0.5.4
 
 - Uygulamanın başlatıcı simgesi cüzdan görseliyle güncellendi.
