@@ -4,11 +4,9 @@ Kişisel Android bütçe uygulaması. Bu depo, yedeği alınmış Bütçem 0.5.2
 
 ## İndir
 
-**[Bütçem 0.5.4 · İmzalı APK’yı indir](https://github.com/HMA-GR/Budget_APP/actions/runs/51389109844/artifacts/17684784824)**
+**[Güncel Bütçem APK’sını indir](https://github.com/HMA-GR/Budget_APP/releases/latest/download/Butcem.apk)**
 
-İndirmek için GitHub’a giriş yap. ZIP arşivinde şifreli `.apk.gpg` dosyası ve doğrulama için `.apk.sha256` dosyası bulunur. [APK’yı açma ve doğrulama adımları](#github-actions-ile-imzalı-apk)
-
-GitHub Actions çıktıları 30 gün saklanır. Bağlantının süresi dolduysa veya daha yeni bir sürüm imzalandıysa, `main` dalındaki en son başarılı çalıştırmadan **Artifacts → Butcem-signed-encrypted** çıktısını indir. [İmzalama geçmişi](https://github.com/HMA-GR/Budget_APP/actions/workflows/sign-android.yml?query=branch%3Amain)
+İndirdiğin `Butcem.apk` dosyasını Android telefonunda aç. Önceki imzalı sürümlere [GitHub Releases](https://github.com/HMA-GR/Budget_APP/releases) sayfasından ulaşabilirsin.
 
 ## Sürüm 0.5.4
 
@@ -46,7 +44,7 @@ Yeni paket kimliği `tr.hmagr.butcem`. Önceki `tr.hmagr.butcem.demo` kurulumu t
 
 ## GitHub Actions ile imzalı APK
 
-`Sign Android APK` iş akışı elle ve yalnızca `main` dalında çalıştırılır. Uygulamayı derler, imzalama sertifikasını `scripts/android-signer.txt` dosyasındaki SHA-256 parmak iziyle karşılaştırır ve şifreli APK’yı bir Actions çıktısı olarak sunar. Çekme isteği kontrolleri imzalama sırlarına erişmez. GitHub deposu herkese açık olduğu için düz APK, anahtar ve parola bu akıştan yayımlanmaz.
+`Sign Android APK` iş akışı elle ve yalnızca `main` dalında çalıştırılır. Uygulamayı derler, imzalama sertifikasını `scripts/android-signer.txt` dosyasındaki SHA-256 parmak iziyle karşılaştırır ve şifreli APK’yı bir Actions çıktısı olarak sunar. Herkese açık indirme için **Run workflow** ekranında `publish_release` seçeneğini işaretle. GitHub Releases’a yalnızca imzalı APK yüklenir. Yeni sürümü yayımlamadan önce uygulama sürümünü ve sürüm kodunu artır.
 
 Depoda Secrets yazma yetkisi olan bir GitHub CLI oturumundan bir kez çalıştır:
 
