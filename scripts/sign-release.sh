@@ -22,7 +22,7 @@ java -cp .tool-cache/apksig.jar scripts/SignApk.java "${packages[0]}" "$work/$na
     "$work/signing.p12" "$work/password" > "$work/certificate.txt"
 diff -u scripts/android-signer.txt "$work/certificate.txt"
 
-# The repository is public. The Actions artifact contains only encrypted APK bytes.
+# Preserve the encrypted artifact for manual signing runs.
 mkdir -m 700 "$work/gnupg"
 {
     printf 'Butcem APK v1:'
@@ -33,3 +33,8 @@ mkdir -m 700 "$work/gnupg"
 (cd "$work" && sha256sum "$name.apk" > "$name.apk.sha256")
 mkdir -p build/private-release
 mv "$work/$name.apk.gpg" "$work/$name.apk.sha256" build/private-release/
+
+if [[ ${PUBLISH_SIGNED_APK:-false} == true ]]; then
+    mkdir -p build/public-release
+    mv "$work/$name.apk" build/public-release/
+fi
