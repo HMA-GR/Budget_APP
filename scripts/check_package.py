@@ -27,5 +27,7 @@ with ZipFile(Path(argv[1])) as original, ZipFile(Path(argv[2])) as rebuilt:
     assert b"Ltr/hmagr/butcem/RepeatDialogs;" in helpers
     assert b"Ltr/hmagr/butcem/RepeatRules;" in helpers
     assert all(name.startswith((b"Ltr/hmagr/butcem/Repeat", b"Lj$/")) for name in helpers), helpers
-    assert any(name.endswith('/ic_launcher.png') for name in rebuilt.namelist())
+    original_icon, = (name for name in original.namelist() if name.endswith('/ic_launcher.png'))
+    rebuilt_icon, = (name for name in rebuilt.namelist() if name.endswith('/ic_launcher.png'))
+    assert original.read(original_icon) != rebuilt.read(rebuilt_icon), 'Launcher icon did not change'
 print('APK package checks passed.')
